@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>岚津 · 公物报修站</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#edf1ef;color:#132f3c;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.55;font-size:15px;--deep:#103347;--accent:#07644f;--light:#e3f4ec;--muted:#526a71;--rule:#dee5e3}
+.wrap{max-width:1260px;padding:0 clamp(18px,4vw,54px);margin:auto}header{color:white;background:var(--deep)}.bar,.brand,nav,.demo,.headline,.label,.end,.line,.alt,.legend,.maphead,.mapfoot,.filters,.site,.actions,.clockbuttons,footer,summary,h2,.option{display:flex;align-items:center;gap:12px}header .bar{height:78px;gap:clamp(12px,6vw,95px)}.brand{font-size:22px;font-weight:750;white-space:nowrap;letter-spacing:.05em}.brand svg{width:44px}.mid{border-left:1px solid #547480;padding-left:15px;margin-left:14px;font-size:17px;vertical-align:2px;font-weight:500}button,select,summary{font:inherit;cursor:pointer}button,select{border:1px solid #ccdad5;border-radius:10px;background:white;color:inherit;min-height:42px;padding:9px 16px;font-size:14px;font-weight:600}button:hover,select:hover{border-color:#598783;filter:brightness(.97)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #dc7917;outline-offset:3px}#panel:focus{outline:none}nav{align-self:stretch;gap:26px}nav button{position:relative;border:none;background:none;color:#bfccd1;font-size:15px;padding:0 3px;height:100%;border-radius:0}nav button[aria-pressed=true]{color:#fff}nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:0;right:0;background:#ffbc53;height:4px}nav span{display:inline-block;font:600 12px/20px system-ui;border-radius:6px;min-width:21px;color:#fff;background:#33586b}.demo{margin-left:auto;background:#234858;padding:6px 12px;border-radius:20px;color:#d8f6eb;font-size:13px;gap:7px}.demo i{background:#76e5b3;width:7px;height:7px;border-radius:50%}.headline,.maphead,.mapfoot,.line,footer{justify-content:space-between}.headline{padding:30px 0 21px;align-items:center}.kicker{font-weight:650;font-size:13px;color:#176554;letter-spacing:.08em}h1,h2,h3,p,dl,dt,dd,ol{margin:0}h1{font-size:clamp(27px,3vw,38px);letter-spacing:-.02em;margin:3px 0}p{font-size:14px;color:var(--muted)}small{font-size:12px;color:var(--muted);font-weight:500}.time{position:relative;z-index:5;border:1px solid #d0dfd9;border-radius:14px;background:#fdfefc;min-width:245px}summary{list-style:none;padding:10px 14px;gap:14px}summary::-webkit-details-marker{display:none}summary small,summary strong{display:block}summary strong{font-size:16px;font-variant-numeric:tabular-nums}summary b{margin-left:auto;color:#41645d}details[open] summary b{transform:rotate(180deg)}.dial{display:block;border-radius:100px;border:2px solid #147359;width:28px;height:28px;position:relative}.dial:after{content:"";position:absolute;top:4px;left:11px;width:6px;height:8px;border-left:2px solid #147359;border-bottom:2px solid #147359;transform:skewY(22deg)}.hours{position:absolute;right:0;top:calc(100% + 8px);width:min(355px,88vw);background:#fff;border:1px solid var(--rule);padding:16px;border-radius:15px;box-shadow:0 9px 35px #0f314222}.bands div{display:flex;justify-content:space-between;gap:5px;font-size:13px;padding:6px 0;border-bottom:1px solid #eff1ef}.hours p{font-size:12px;margin:9px 0}.clockbuttons{gap:6px;flex-wrap:wrap}.clockbuttons button{flex:1 0 auto;font-size:13px;padding:6px;background:#eff7f3}.notice:not(:empty){margin:0 0 14px;background:#deeee5;color:#075644;font-size:14px;font-weight:650;padding:9px 14px;border-left:4px solid #148767;border-radius:6px}
+.layout{display:grid;align-items:start;gap:22px}.map-view{grid-template-columns:minmax(0,1.68fr) minmax(338px,1fr)}.card{border:1px solid #d9e3df;box-shadow:0 3px 12px #16374406;border-radius:20px;background:white;overflow:hidden}.maphead{padding:20px 22px;flex-wrap:wrap}h2{color:#103347;font-size:19px;line-height:1.4;gap:10px}em{font:700 12px/27px system-ui;background:#eef2f1;color:#35665a;border-radius:9px;width:29px;text-align:center}.filters{gap:2px;background:#f0f4f3;border-radius:12px;padding:3px}.pill{font-size:13px;padding:5px 11px;min-height:32px;border:none;background:transparent;color:#4e6264;white-space:nowrap}.pill[aria-pressed=true]{background:white;box-shadow:0 1px 3px #203f471c;color:var(--accent)}.mapbox{position:relative;isolation:isolate;overflow:hidden;background:#e3ead4}.mapbox svg{display:block;width:100%}.pin{position:absolute;display:grid;place-items:center;margin:-17px 0 0 -17px;padding:0;color:white;width:35px;min-height:35px;border-radius:100%;background:#15435c;border:2px solid white;font:700 13px/1 system-ui;box-shadow:0 2px 7px #19334049}.pin.flagged:after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border:2px solid white;border-radius:50%;background:#ec8018}.pin[aria-pressed=true]{color:#133144;background:#ffbe4d;box-shadow:0 0 0 8px #ffb4375c,0 3px 7px #19334044;z-index:1;border-color:#fffefa}.mapfoot{padding:17px 21px;flex-wrap:wrap}.legend,.alt{gap:6px;color:var(--muted);font-size:12px;flex-wrap:wrap}.legend i{width:11px;height:11px;border-radius:50%;background:#ffbc4c}.legend i:nth-child(2){background:#15435c;margin-left:7px}.legend i:nth-child(3){background:#ec8018;margin-left:7px}select{padding:6px;font-weight:500}.alt select{max-width:215px;font-size:13px}
+.choice,.detail,.log{padding:24px}.site{margin:17px 0;border-bottom:1px solid var(--rule);padding-bottom:17px}.site>span{display:grid;place-items:center;flex-shrink:0;background:#fef0d2;width:48px;height:48px;font:700 19px system-ui;border-radius:14px;color:#874908}h3{font-size:17px}.site p,.due p,.duplicate p,.tip{font-size:13px}.label{font-weight:650;font-size:14px;justify-content:space-between}.choices{display:grid;gap:8px;margin:10px 0}.option{min-height:49px;padding:9px 12px;text-align:left;border-radius:12px;gap:10px}.option b{display:block;border-radius:50%;width:16px;height:16px;border:1px solid #acbdb9}.option small{margin-left:auto}.option[aria-pressed=true],.entry[aria-pressed=true]{background:#effaf4;border-color:#288168;color:#074e40}.option[aria-pressed=true] b{border:5px solid #127559;background:#fff}.due,.duplicate{background:#f2f6f5;border-radius:12px;padding:13px 15px;margin:16px 0}.due strong{display:block;color:#0e5149;font-size:19px;margin:1px 0;font-variant-numeric:tabular-nums}.late strong,.late .timebadge{color:#963f17}.late,.duplicate{background:#fff2db;color:#884108}.duplicate p{margin-top:5px;color:#84501c}.primary,.desk,.danger{color:#fff;border:none;background:#07644f;min-height:44px}.desk{background:#1e547b}.danger{background:#a03529}.wide{width:100%;font-size:16px;min-height:49px}.end{justify-content:flex-end}.grow{flex:1}.facts div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;padding:11px 0;border-bottom:1px dotted #d3dfd9;font-size:14px}.facts dt{color:var(--muted)}.facts dd{font-weight:650}
+.rows-view{grid-template-columns:315px minmax(0,1fr)}.log h2{justify-content:space-between}.log .filters{margin:15px 0}.log .pill{flex:1}.entries{max-height:62vh;overflow:auto;padding:3px;display:grid;gap:9px}.entry{text-align:left;display:grid;gap:2px;padding:13px}.entry div{display:flex;justify-content:space-between;align-items:center}.entry>span{font-size:13px;font-weight:500;color:var(--muted)}.mono{font:600 14px monospace}.tag,.timebadge{font-size:12px;border-radius:8px;background:#e8f1fc;color:#175381;padding:3px 8px;font-weight:650}.tag.wait,.tag.redo{background:#fff1d0;color:#814515}.tag.done,.timebadge{background:#dcefe5;color:#095444}.late .timebadge{background:#fff}.tag.cancel{background:#eee;color:#555}.timebadge{float:right}.actions{flex-wrap:wrap;gap:9px}.tip{margin-top:12px}.detail h2{margin:10px 0 4px}.trail{border-top:1px solid var(--rule);padding:19px 0 13px;margin-top:20px}.trail button{font-size:13px;min-height:36px;padding:6px 12px}ol{list-style:none}li{display:flex;gap:18px;flex-wrap:wrap;border-left:2px solid #dce6e3;margin-left:4px;padding:0 0 14px 16px;position:relative;font-size:14px}li:before{content:"";position:absolute;left:-6px;top:6px;border-radius:50%;width:10px;height:10px;background:#8daaa3}li:first-child:before{background:#06745a}li:last-child{border-color:transparent}li p,time{font-size:13px;color:var(--muted)}li p:empty{display:none}.empty{padding:30px}.empty h2{margin-bottom:20px}
+footer{padding:20px 0;font-size:12px;color:var(--muted)}footer button{flex-shrink:0;border:none;background:none;color:var(--accent);padding:6px;font-size:13px}dialog{color:var(--deep);border:none;width:min(390px,92vw);border-radius:18px;padding:24px}dialog p{margin:10px 0 22px}dialog::backdrop{background:#102c4177}
+@media(max-width:1000px){.wrap{padding:0 22px}.choice,.detail,.log{padding:18px}.layout{gap:15px}.maphead{padding:17px}.mapfoot{padding:13px}.mid{font-size:15px}.map-view{grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr)}.rows-view{grid-template-columns:265px minmax(0,1fr)}.bar{gap:25px}}
+@media(max-width:820px){header .bar{height:auto;flex-wrap:wrap;column-gap:6px;row-gap:8px;padding-top:13px}.brand{font-size:19px;gap:8px}.brand svg{width:34px}.mid{font-size:15px;padding-left:9px;margin-left:9px;vertical-align:1px}nav{order:3;width:100%;height:42px;gap:22px}.headline{padding:19px 0 15px;flex-wrap:wrap}.layout{grid-template-columns:minmax(0,1fr)}.entries{max-height:206px}.entry{padding:10px}.log .filters{margin:10px 0}.site{margin:12px 0;padding-bottom:12px}.card{border-radius:16px}.detail,.choice{scroll-margin-top:10px}.mapfoot{padding:14px 16px}.time{min-width:218px}li{gap:7px}.actions>button{flex-grow:1}.actions label{width:100%}}
+@media(max-width:600px){.wrap{padding:0 14px}.demo{font-size:12px;padding:5px 9px}.kicker{font-size:12px}.time{width:100%}summary{padding:9px 13px;gap:9px}summary>span:not(.dial){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;flex:1;gap:3px}summary strong{font-size:14px}.dial{transform:scale(.8)}.hours{width:100%}.maphead{gap:9px;padding:13px 15px}.maphead h2,h2{font-size:17px}.maphead .filters{width:100%}.maphead .pill{flex:1}.pin{width:32px;min-height:32px;margin:-16px 0 0 -16px;font-size:12px}.legend{width:100%}.alt{width:100%;justify-content:space-between}.alt select{flex:1;min-width:0}.choice,.detail,.log{padding:16px}.mapfoot{gap:7px;padding:12px 15px}.headline p{font-size:13px}h3{font-size:16px}.option{padding:9px}.timebadge{float:none;display:inline-block;margin-right:7px}.trail{gap:6px}li{display:block}li b{display:block}.due strong{font-size:17px}.bands div{flex-wrap:wrap}.entries{max-height:160px}footer{align-items:flex-start}}
+@media(max-width:360px){.brand{font-size:16px}.mid{font-size:13px}.demo{font-size:11px}.pin{width:29px;min-height:29px;margin:-14px 0 0 -14px}.alt label{width:100%}.option small{font-size:11px}}
+.due p span{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="bar wrap">
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#f9b652"/><path d="M9 28L24 9L39 28M15 30V21M33 21V30M24 29V19M9 33Q16 29 24 33T39 33" stroke="#103347" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>岚津<span class="mid">公物报修站</span></span></div>
+ <nav id="tabs" aria-label="办理导航"></nav>
+ <div class="demo"><i></i>本地演练</div>
+</div></header>
+<main class="wrap">
+ <section class="headline"><div><div class="kicker">岚津市民服务　/　设施维护</div><h1 id="title">一处故障，一张工单</h1><p id="desc">选择设施和问题，先核对有没有人报修过。</p></div>
+ <details class="time" id="timebox"><summary><span class="dial"></span><span><small>演练时间 · 点开推进</small><strong id="now"></strong></span><b>⌄</b></summary><div class="hours"><div id="when"></div><div class="clockbuttons"><button data-action="tick" data-key="30">+30 分钟</button><button data-action="tick" data-key="90">+90 分钟</button><button data-action="next">下一班开始</button></div></div></details>
+ </section>
+ <div class="notice" id="notice" role="status" aria-live="polite"></div>
+ <div id="work"></div>
+ <footer><span>城市、设施和日历均为合成数据。仅在本页内演练，刷新清空，不接入真实政务系统。</span><button data-action="reset">重置演练</button></footer>
+</main>
+<dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText"></p><div class="end"><button data-action="stay">暂不操作</button><button class="danger" data-action="agree">确认</button></div></dialog>
+<script>
+const data={"city":"岚津","epoch":"2026-04-10","start":970,"shifts":[[540,720],[780,1020]],"exceptions":{"1":[[540,660]],"3":[]},"districts":["苇岸","西堤","南埠"],"types":[{"label":"站牌","faults":[["线路图模糊",180],["编号贴缺失",90],["时刻表褪色",240]]},{"label":"长椅","faults":[["座面掉漆",240],["椅背涂写",180],["编号贴缺失",90]]},{"label":"导览牌","faults":[["箭头褪色",180],["索引缺页",90],["图面污损",240]]},{"label":"漂流书箱","faults":[["分类卡缺失",90],["标语褪色",240],["标签污损",180]]}],"spots":[["A1","苇岸公园",1,104,105],["A2","海事馆南门",0,281,104],["A3","北塔街",2,422,74],["A4","海角书房",3,592,152],["B1","西堤长廊",2,120,220],["B2","青屿巷",3,203,204],["B3","旧栈桥西",0,60,340],["B4","望帆亭",1,165,349],["C1","南埠桥头",0,443,251],["C2","盐仓广场",1,548,300],["C3","水手花园",3,376,369],["C4","轮渡站外",2,588,409]],"supply":["正面靠上","正面靠下","左侧边缘","右侧边缘"],"seed":{"at":865,"spot":"B2","fault":0}};
+'use strict';
+function civic(data) {
+ const DAY=1440, base=Date.parse(data.epoch+'T00:00:00Z');
+ const zero=n=>String(n).padStart(2,'0');
+ const h=m=>zero(Math.floor(m%DAY/60))+':'+zero(m%60);
+ function stamp(m){
+  const d=new Date(base+m*60000);
+  return zero(d.getUTCMonth()+1)+'/'+zero(d.getUTCDate())+' 周'+'日一二三四五六'[d.getUTCDay()]+' '+h(m);
+ }
+ function shifts(d){
+  if(Object.hasOwn(data.exceptions,d))return data.exceptions[d];
+  const w=new Date(base+d*86400000).getUTCDay();
+  return w===6||w===0?[]:data.shifts;
+ }
+ function ranges(d){return shifts(d).map(([a,b])=>[d*DAY+a,d*DAY+b]);}
+ function used(a,b){
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<0||a>b)throw Error('时钟顺序无效');
+  let n=0;
+  for(let d=Math.floor(a/DAY);d<=Math.floor(b/DAY);d++){
+   for(const [l,r] of ranges(d))n+=Math.max(0,Math.min(r,b)-Math.max(l,a));
+  }
+  return n;
+ }
+ function due(t,n){
+  if(!Number.isInteger(n)||n<0||!Number.isSafeInteger(t)||t<0)throw Error('时长无效');
+  if(!n)return t;
+  for(let d=Math.floor(t/DAY);;d++)for(const [l,r] of ranges(d)){
+   const a=Math.max(t,l);
+   if(a>=r)continue;
+   if(n<=r-a)return a+n;
+   n-=r-a;
+  }
+ }
+ function next(t){
+  for(let d=Math.floor(t/DAY);;d++)for(const [a] of ranges(d))if(a>t)return a;
+ }
+ function at(id){
+  const site=data.spots.find(x=>x[0]===id);
+  if(!site)throw Error('未知地点');
+  const [code,place,i,x,y]=site;
+  return {code,place,type:data.types[i].label,faults:data.types[i].faults,x,y,area:data.districts['ABC'.indexOf(code[0])]};
+ }
+ const jobs={open:'待受理',wait:'待补充',sent:'已派单',check:'待验收',redo:'返修中',done:'已办结',cancel:'已撤回'};
+ const allowed={open:['ask','assign','cancel'],wait:['supply','cancel'],sent:['finish'],check:['confirm','redo'],redo:['finish'],done:[],cancel:[]};
+ const names={ask:'要求补充',supply:'补充位置',assign:'派单',cancel:'撤回',finish:'提交验收',confirm:'确认办结',redo:'申请返修'};
+ const target={ask:'wait',supply:'open',assign:'sent',cancel:'cancel',finish:'check',confirm:'done',redo:'redo'};
+ const closed=row=>['done','cancel'].includes(row.state);
+ function find(s,num){const row=s.rows.find(r=>r.num===num);if(!row)throw Error('找不到记录');return row;}
+ function match(s,spot,fault){return s.rows.find(r=>r.spot===spot&&r.fault===fault&&!closed(r));}
+ function submit(s,spot,fault){
+  const info=at(spot);
+  if(!Number.isInteger(fault)||!info.faults[fault])throw Error('未知问题');
+  const existing=match(s,spot,fault);
+  if(existing)return {created:false,row:existing};
+  const [text,total]=info.faults[fault],num='LJ-'+String(s.rows.length+1).padStart(4,'0');
+  const limit=due(s.now,total);
+  const row={num,spot,fault,text,state:'open',total,limit,left:total,resume:s.now,dispatched:null,paused:0,pausedAt:null,cycles:0,steps:[{t:s.now,action:'提交报修',note:text+' · '+total+' 工作分钟'}]};
+  s.rows.unshift(row);
+  return {created:true,row};
+ }
+ function clockOf(r,t){
+  const suspended=r.state==='wait';
+  const point=r.dispatched??(r.state==='cancel'?r.steps.at(-1).t:t);
+  const left=r.resume===null?r.left:Math.max(0,r.left-used(r.resume,point));
+  const late=(!suspended||r.left===0)&&point>r.limit;
+  return {left,late,limit:suspended&&r.left>0?null:r.limit,paused:r.paused+(suspended?used(r.pausedAt,t):0),label:r.state==='cancel'?'已撤回':r.dispatched!==null?(late?'逾期派单':'按时派单'):(late?'派单逾期':suspended?'暂停计时':left===0?'到达时限':'等待派单')};
+ }
+ function move(s,num,event,extra){
+  const r=find(s,num);
+  if(!allowed[r.state].includes(event))throw Error('该状态不允许这项操作');
+  if(event==='cancel'&&extra!==true)throw Error('请先确认撤回');
+  if(event==='supply'&&!data.supply.includes(extra))throw Error('请先选择具体位置');
+  const c=clockOf(r,s.now);
+  let note='';
+  if(event==='ask'){
+   if(r.lastSupply)throw Error('已补充位置');
+   r.left=c.left;r.resume=null;r.pausedAt=s.now;note='请补充具体位置，余 '+c.left+' 工作分钟';
+  }
+  if(event==='supply'){
+   r.lastSupply=extra;r.paused=c.paused;r.pausedAt=null;r.resume=s.now;
+   if(r.left>0)r.limit=due(s.now,r.left);
+   note=extra+' · 派单截止 '+stamp(r.limit);
+  }
+  if(event==='assign'){
+   r.dispatched=s.now;r.left=c.left;r.resume=null;note=c.late?'逾期派单':'按时派单';
+  }
+  if(event==='cancel'){r.left=c.left;r.resume=null;r.paused=c.paused;r.pausedAt=null;note='本单终止';}
+  if(event==='redo'){r.cycles++;note='同一问题仍存在 · 第 '+r.cycles+' 次返修';}
+  r.state=target[event];r.steps.push({t:s.now,action:names[event],note});return r;
+ }
+ function advance(s,n){
+  if(!Number.isSafeInteger(n)||n<=0||s.now+n>DAY*365)throw Error('演练时钟限一年，请重置');
+  s.now+=n;return s.now;
+ }
+ function initial(){
+  const s={now:data.seed.at,rows:[]};submit(s,data.seed.spot,data.seed.fault);s.now=data.start;return s;
+ }
+ function csv(r){
+  const rows=[['单号','设施','问题','序号','虚拟时刻','操作','说明'],...r.steps.map((x,i)=>[r.num,r.spot,r.text,i+1,new Date(base+x.t*60000).toISOString().slice(0,16).replace('T',' '),x.action,x.note])];
+  return '\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ }
+ return {at,used,due,shifts,next,h,stamp,closed,find,match,jobs,submit,clockOf,move,advance,initial,csv};
+}
+if(typeof module!=='undefined')module.exports=civic;
+
+'use strict';
+function harbour(){
+ const roof=(x,y,w,h,c='#fcf7e6')=>'<g transform="translate('+x+' '+y+')"><path fill="#c1cdb2" d="M0 0h'+w+'v'+(h+4)+'H0z"/><rect width="'+w+'" height="'+h+'" fill="'+c+'" rx="2" stroke="#ccd7c1"/><path fill="#172e43" opacity=".08" d="M2 '+(h/2)+'h'+(w-4)+'v'+(h/2-2)+'H2z"/></g>';
+ const clump=(x,y,n)=>Array.from({length:n},(_,i)=>{
+  const dx=(i*37%51),dy=(i*13%33),r=3+i%4;
+  return '<g transform="translate('+(x+dx)+' '+(y+dy)+')"><circle cy="3" r="'+r+'" fill="#81b296"/><circle r="'+r+'" fill="'+['#8fc89c','#75c4a4','#a3cf92','#8ac997'][i%4]+'"/></g>';
+ }).join('');
+ const rd=['M-10 154 L187 152 L474 115 Q513 111 536 132 L670 226','M211 -10 L228 161 L251 251','M363 -20 L382 162','M9 288 L140 256 L256 262','M139 142 L142 263 L110 389','M322 465 L352 291 L489 194 L626 267','M334 330 L644 381','M471 453 L490 357 L493 201','M18 33 L170 39 L292 23 L491 25','M286 435 L561 422 L650 427'];
+ const river='M-30 474 C196 492 260 371 291 264 S414 208 491 133 Q537 93 533 -40';
+ const stroke=(d,width,color,more='')=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+more+'/>';
+ let buildings='';
+ const plots=[[12,54,3,1],[114,82,3,2],[10,176,2,2],[170,179,2,3],[258,48,3,1],[266,111,2,1],[401,38,3,1],[408,89,2,1],[24,308,3,1],[49,374,2,3],[156,280,2,2],[182,338,1,2],[295,418,2,1],[370,293,3,2],[426,361,2,3],[520,241,3,1],[530,316,3,2],[510,391,2,1],[578,14,2,4],[600,212,1,1]];
+ for(const [x,y,n,m]of plots)for(let i=0;i<n;i++)for(let j=0;j<m;j++)buildings+=roof(x+i*30,y+j*19,14+((y+i*9+j*6)%12),8+((x+i*3+j*2)%6),['#f7efd6','#f9f3da','#f8e3c7','#f4f4e3'][(i+j+x)%4]);
+ const bridge=(x,y,r)=>'<g transform="translate('+x+' '+y+') rotate('+r+')"><rect x="-87" y="-9" width="174" height="21" rx="3" fill="#416d82" opacity=".27"/><rect x="-87" y="-10" width="174" height="18" rx="2" fill="#fff9e8" stroke="#d3c59e" stroke-width="2"/><path d="M-86 0h172" stroke-dasharray="7 6" stroke="#bdae8c"/><path d="M-62 -10v18M60 -10v18" stroke="#a0a882" stroke-width="3"/></g>';
+ const ferry=(x,y,a)=>'<g transform="translate('+x+' '+y+') rotate('+a+')"><path d="M-24 -5L-36 -10 M-24 4L-36 9" stroke="#e5ffff" stroke-width="2"/><path d="M-13 -6H7L17 0L7 6H-13Z" fill="#fdfaf1" stroke="#68b7c6"/><rect x="-8" y="-4" width="10" height="8" rx="2" fill="#ec9950"/></g>';
+ return '<svg viewBox="0 0 650 460" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'+
+ '<defs><pattern id="lawn" patternUnits="userSpaceOnUse" width="13" height="14"><circle cx="5" cy="4" r=".85" fill="#8dc48e"/></pattern><pattern id="wave" width="46" height="24" patternUnits="userSpaceOnUse"><path d="M2 12h12m7 -8h6m10 14h5" stroke="#c0ebf1" stroke-linecap="round" opacity=".7" stroke-width="2"/></pattern></defs>'+
+ '<rect width="650" height="460" fill="#e3ead4"/><path fill="#cce7bc" d="M6 77h103v65H6zM152 275h115v132H151zM326 354h88v55h-90zM574 57h76v103h-76zM290 152h102v68H290z"/><rect width="650" height="460" fill="url(#lawn)" opacity=".22"/>'+
+ rd.map(d=>stroke(d,15,'#d9ddc1')+stroke(d,12,'#fffcec')+stroke(d,1,'#ddd9bd','stroke-dasharray="4 7"')).join('')+buildings+
+ [[11,88],[47,103],[156,311],[147,364],[302,158],[17,208],[352,359],[395,118],[589,108],[526,270],[580,266],[331,45]].map(([x,y])=>clump(x,y,10)).join('')+
+ stroke(river,128,'#f6f2da')+stroke(river,110,'#91cbc8')+stroke(river,101,'#96d9e7')+stroke(river,97,'url(#wave)')+stroke(river,1.5,'#f1ffff','stroke-dasharray="2 9"')+
+ bridge(273,306,21)+bridge(482,131,50)+ferry(206,407,-36)+ferry(357,193,-16)+ferry(524,44,-75)+
+ '<g fill="#436758" font-size="13" letter-spacing="4" font-weight="bold"><text x="300" y="91">苇岸</text><text x="38" y="263">西堤</text><text x="502" y="370">南埠</text></g><text x="312" y="277" fill="#257297" font-weight="bold" font-size="12" transform="rotate(-64 312 277)" letter-spacing="6">岚水</text>'+
+ '<g transform="translate(612 42)" stroke="#193b4d" fill="#fffdf4"><circle r="23" fill-opacity=".88"/><path d="M0 -9L-7 11L0 7L7 11Z" fill="#17445a"/><text y="-12" text-anchor="middle" font-size="9" stroke="none" fill="#173b51">N</text></g></svg>';
+}
+
+'use strict';
+(()=>{
+ const $=k=>document.getElementById(k),m=civic(data),map=harbour();
+ let s=m.initial(),page='map',spot='A2',fault=0,area='全部',review=false,selected=s.rows[0].num,status='全部',pending=null;
+ const sites=data.spots.map(x=>m.at(x[0]));
+ const btn=(label,a,key='',cls='',attrs='')=>'<button class="'+cls+'" data-action="'+a+'" data-key="'+key+'" '+attrs+'>'+label+'</button>';
+ const pressed=flag=>'aria-pressed="'+flag+'"';
+ const tagged=r=>'<span class="tag '+r.state+'">'+m.jobs[r.state]+'</span>';
+ const tools=(title,n)=>'<h2><em>'+n+'</em>'+title+'</h2>';
+ const cell=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>';
+ function refresh(){
+  $('now').textContent=m.stamp(s.now);
+  $('when').innerHTML='<div class="bands">'+Array.from({length:5},(_,i)=>{
+   const d=Math.floor(s.now/1440)+i;
+   return '<div><strong>'+m.stamp(d*1440).slice(0,8)+'</strong><span>'+ (m.shifts(d).map(([a,b])=>m.h(a)+'–'+m.h(b)).join(' · ')||'休息')+'</span></div>';
+  }).join('')+'</div><p>演练日历按分钟结算。时钟只在手动推进时变化，所有工单同步。</p>';
+  $('tabs').innerHTML=btn('设施地图','map','','',pressed(page==='map'))+btn('办理记录 <span>'+s.rows.length+'</span>','records','','',pressed(page==='list'));
+  $('title').textContent=page==='map'?'一处故障，一张工单':'看进度，也看时限';
+  $('desc').textContent=page==='map'?'选择设施和问题，先核对有没有人报修过。':'蓝色按钮模拟窗口处理，深绿色按钮由报修人操作。';
+  $('work').innerHTML=page==='map'?renderMap():renderRows();
+ }
+ function renderMap(){
+  const site=m.at(spot),[text,n]=site.faults[fault],existing=m.match(s,spot,fault),deadline=m.due(s.now,n);
+  const filtered=sites.filter(o=>area==='全部'||o.area===area);
+  const plate=filtered.map(o=>{
+   const flag=s.rows.some(r=>r.spot===o.code&&!m.closed(r));
+   return btn(o.code,'site',o.code,'pin'+(flag?' flagged':''),pressed(o.code===spot)+' aria-label="'+o.code+' '+o.place+' '+o.type+(flag?' 有在办工单':'')+'" style="left:'+(o.x/6.5)+'%;top:'+(o.y/4.6)+'%"');
+  }).join('');
+  const list='<div class="alt"><label for="asset">按名称查找</label><select id="asset">'+filtered.map(o=>'<option value="'+o.code+'" '+(o.code===spot?'selected':'')+'>'+o.code+'　'+o.place+' · '+o.type+'</option>').join('')+'</select></div>';
+  const terrain='<article class="card terrain"><div class="maphead">'+tools('选择设施','01')+'<div class="filters">'+['全部',...data.districts].map(t=>btn(t,'area',t,'pill',pressed(area===t))).join('')+'</div></div><div class="mapbox">'+map+plate+'</div><div class="mapfoot"><div class="legend"><i></i>已选<i></i>可选<i></i>有在办</div>'+list+'</div></article>';
+  let right='<article class="card choice" id="panel" tabindex="-1">'+tools(review?'核对后提交':'说明问题','02')+'<div class="site"><span>'+spot+'</span><div><h3>'+site.place+' · '+site.type+'</h3><p>'+site.area+'片区　/　公共设施</p></div></div>';
+  if(!review){
+   right+='<div class="label">遇到什么问题？<small>单选</small></div><div class="choices">'+site.faults.map(([label,time],i)=>btn('<b></b><span>'+label+'</span><small>'+time+' 工作分钟</small>','fault',i,'option',pressed(i===fault))).join('')+'</div>';
+  }else{
+   right+='<dl class="facts">'+cell('报修问题',text)+cell('时限',n+' 工作分钟')+cell('重复检查','没有相同在办工单')+'</dl>';
+  }
+  if(existing)right+='<div class="duplicate"><strong>已有相同报修 · '+existing.num+'</strong><p>'+m.jobs[existing.state]+'，可以直接跟进进度，无需再提交。</p></div>'+btn('查看已有工单','open',existing.num,'primary wide');
+  else{
+   right+='<div class="due"><small>若现在提交，预计派单截止</small><strong>'+m.stamp(deadline)+'</strong><p>只计工作时段，补件暂停。派单后停止计时。</p></div>';
+   if(review)right+='<div class="end">'+btn('返回修改','back')+btn('确认提交报修','post','','primary grow')+'</div>';
+   else right+=btn('核对报修信息　→','review','','primary wide');
+  }
+  return '<section class="layout map-view">'+terrain+right+'</article></section>';
+ }
+ function visible(){return s.rows.filter(r=>status==='全部'||(status==='已结束')===m.closed(r));}
+ function renderRows(){
+  const rows=visible(),r=rows.find(x=>x.num===selected)??rows[0];
+  const left='<aside class="card log"><h2>本页工单 <small>'+rows.length+' 条</small></h2><div class="filters">'+['全部','办理中','已结束'].map(k=>btn(k,'group',k,'pill',pressed(status===k))).join('')+'</div><div class="entries">'+rows.map(y=>btn('<div>'+y.num+tagged(y)+'</div><strong>'+y.spot+' '+m.at(y.spot).place+'</strong><span>'+y.text+'</span>','select',y.num,'entry',pressed(y===r))).join('')+'</div></aside>';
+  if(!r)return '<section class="layout rows-view">'+left+'<div class="card empty"><h2>这一栏暂无工单</h2>'+btn('查看全部工单','group','全部')+'</div></section>';
+  selected=r.num;
+  const c=m.clockOf(r,s.now),a=m.at(r.spot);
+  let actions='';
+  switch(r.state){
+   case 'open':
+    if(!r.lastSupply)actions+=btn('模拟要求补充','move','ask','desk');
+    actions+=btn('模拟派单','move','assign','desk')+btn('撤回报修','cancel','','outline');break;
+   case 'wait':actions+='<label>具体位置 <select id="supp"><option value="">请选择</option>'+data.supply.map(t=>'<option>'+t+'</option>').join('')+'</select></label>'+btn('补充位置','move','supply','primary')+btn('撤回报修','cancel','','outline');break;
+   case 'sent':case 'redo':actions+=btn('模拟维修完成','move','finish','desk');break;
+   case 'check':actions+=btn('申请返修','move','redo')+btn('确认办结','move','confirm','primary');break;
+   default:actions+=btn('回到这处设施','reopen',r.spot,'primary');
+  }
+  const msg={open:r.lastSupply?'已收到具体位置，可以派单。':'窗口可以要求补充具体位置，或直接派单。',wait:'请选择问题所在的位置，补交后继续计时。',sent:'已派给模拟维修组，等待维修结果。',redo:'本次返修沿用原单号与派单记录。',check:'如同一问题仍存在，可以申请返修。',done:'报修已结束，再次出现同类问题可新建工单。',cancel:'已撤回并留存历史，可以重新报修。'}[r.state];
+  const audit=r.steps.map(x=>'<li><time>'+m.stamp(x.t)+'</time><div><b>'+x.action+'</b><p>'+x.note+'</p></div></li>').reverse().join('');
+  return '<section class="layout rows-view">'+left+'<article class="card detail" id="panel" tabindex="-1"><div class="line"><span class="mono">'+r.num+'</span>'+tagged(r)+'</div><h2>'+r.spot+' '+a.place+' · '+a.type+'</h2><p>'+r.text+(r.lastSupply?' · '+r.lastSupply:'')+'</p><div class="due '+(c.late?'late':'')+'"><span class="timebadge">'+c.label+'</span><small>'+(r.state==='cancel'?'派单时限已终止':'派单截止')+'</small><strong>'+(r.state==='cancel'?'—':c.limit===null?'补充后重算':m.stamp(c.limit))+'</strong><p>余 '+c.left+' / '+r.total+' 工作分钟　<span>暂停 '+c.paused+' 分钟</span>　<span>返修 '+r.cycles+' 次</span></p></div><div class="actions">'+actions+'</div><p class="tip">'+msg+'</p><div class="line trail"><h3>办理轨迹</h3>'+btn('导出轨迹 CSV','download')+'</div><ol>'+audit+'</ol></article></section>';
+ }
+ function ask(key){
+  pending=key;
+  $('askTitle').textContent=key==='reset'?'重置本页演练？':'撤回 '+selected+'？';
+  $('askText').textContent=key==='reset'?'本页新建的工单和演练时间都会复原。':'该工单将保留在已结束列表中，无法继续派单。';
+  $('ask').showModal();
+ }
+ function goTo(code){spot=code;fault=0;review=false;}
+ function showRecord(num){page='list';selected=num;status='全部';review=false;}
+ function run(a,k){
+  let message='',focus=false;
+  if(a==='reset'||a==='cancel'){ask(a);return;}
+  if(a==='stay'){$('ask').close();pending=null;return;}
+  if(a==='agree'){
+   $('ask').close();
+   if(pending==='reset'){s=m.initial();page='map';area='全部';goTo('A2');status='全部';selected=s.rows[0].num;message='已复原演练。';}
+   if(pending==='cancel'){m.move(s,selected,'cancel',true);status='全部';message='已撤回 '+selected+'，历史保留。';}
+   pending=null;
+  }
+  if(!['tick','next'].includes(a))$('timebox').open=false;
+  switch(a){
+   case 'tick':case 'next':m.advance(s,a==='tick'?Number(k):m.next(s.now)-s.now);message='时钟已推进至 '+m.stamp(s.now)+'。';break;
+   case 'map':page='map';review=false;break;
+   case 'records':page='list';status='全部';selected=s.rows[0].num;break;
+   case 'area':area=k;if(k!=='全部'&&k!==m.at(spot).area)goTo(sites.find(o=>o.area===k).code);review=false;break;
+   case 'site':goTo(k);break;
+   case 'fault':fault=Number(k);break;
+   case 'review':review=true;focus=true;break;
+   case 'back':review=false;focus=true;break;
+   case 'post':{const result=m.submit(s,spot,fault);showRecord(result.row.num);message=(result.created?'已在本页生成工单 ':'已存在相同工单 ')+selected;focus=true;break;}
+   case 'open':showRecord(k);focus=true;break;
+   case 'select':selected=k;focus=true;break;
+   case 'group':status=k;break;
+   case 'move':{
+    const r=m.move(s,selected,k,$('supp')?.value);message=r.num+' · '+m.jobs[r.state];if(m.closed(r))status='全部';focus=true;break;
+   }
+   case 'reopen':{const r=m.find(s,selected);page='map';area='全部';goTo(r.spot);fault=r.fault;focus=true;break;}
+   case 'download':{
+    const link=document.createElement('a'),href=URL.createObjectURL(new Blob([m.csv(m.find(s,selected))],{type:'text/csv;charset=utf-8'}));
+    link.href=href;link.download=selected+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(href),3000);message='已请求导出 '+selected+' 的轨迹。';break;
+   }
+  }
+  const prev=document.activeElement,wasSelect=prev===$('asset'),keep=prev?.matches('button:focus-visible');
+  const chosen=$('supp')?.value;
+  $('notice').textContent=message;
+  refresh();
+  if(chosen&&$('supp')&&['tick','next','download'].includes(a))$('supp').value=chosen;
+  if(focus&&$('panel')){$('panel').focus({preventScroll:true});if(matchMedia('(max-width:820px)').matches)$('panel').scrollIntoView({block:'start'});}
+  else if(wasSelect&&$('asset'))$('asset').focus({preventScroll:true});
+  else if(keep&&prev.dataset.action){
+   [...document.querySelectorAll('[data-action]')].find(b=>b.dataset.action===prev.dataset.action&&b.dataset.key===prev.dataset.key)?.focus({preventScroll:true});
+  }
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-action]');
+  if(!b){if(!e.target.closest('#timebox'))$('timebox').open=false;return;}
+  try{run(b.dataset.action,b.dataset.key);}catch(ex){$('notice').textContent=ex.message;$('timebox').open=false;}
+ });
+ document.addEventListener('change',e=>{if(e.target.id==='asset')run('site',e.target.value);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('timebox').open=false;});
+ refresh();
+})();
+
+</script></body></html>
